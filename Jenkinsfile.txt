@@ -2,20 +2,25 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven3'   
-        jdk 'JDK17'      
+        maven 'Maven3'
     }
 
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/sumit9161/jenkins-demo.git'
+                git branch: 'main', url: 'https://github.com/sumit9161/Jenkins--pipeline-demo.git'
             }
         }
 
         stage('Build') {
             steps {
                 bat 'mvn clean package'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                bat 'mvn test'
             }
         }
     }
